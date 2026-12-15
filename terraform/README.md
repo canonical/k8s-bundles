@@ -41,6 +41,10 @@ TODO
 
 ## Usage
 
+When deploying from this directory, run `terraform init -lockfile=readonly`
+to use the provider versions pinned for this release. When calling this
+module from another root, Terraform uses that root's lockfile instead.
+
 ---
 **NOTE**
 
