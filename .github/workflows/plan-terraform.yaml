@@ -38,6 +38,8 @@ jobs:
       with:
         provider: lxd
         channel: latest/stable        
+    - name: Add model for terraform plan
+      run: juju add-model test
     - name: Prepare juju tf provider environment
       run: |
         CONTROLLER=$(juju whoami | yq .Controller)

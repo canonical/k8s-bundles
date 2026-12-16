@@ -11,6 +11,12 @@ variable "model" {
   type        = string
 }
 
+variable "model_owner" {
+  description = "Owner of the Juju model to deploy to."
+  type        = string
+  default     = "admin"
+}
+
 variable "cloud_integration" {
   description = "Selection of a cloud integration"
   type        = string
