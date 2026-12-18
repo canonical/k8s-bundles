@@ -13,7 +13,7 @@ module "k8s" {
                   {"bootstrap-node-taints": "node-role.kubernetes.io/control-plane:NoSchedule"}
                 )
   constraints = module.k8s_config.config.constraints
-  model       = var.model
+  model_uuid  = data.juju_model.target.uuid
   resources   = module.k8s_config.config.resources
   revision    = module.k8s_config.config.revision
   base        = module.k8s_config.config.base
@@ -27,7 +27,7 @@ module "k8s_worker" {
   constraints = coalesce(module.k8s_worker_config.config.constraints, module.k8s_config.config.constraints)
   channel     = coalesce(module.k8s_worker_config.config.channel,     module.k8s_config.config.channel)
   config      = module.k8s_worker_config.config.config
-  model       = var.model
+  model_uuid  = data.juju_model.target.uuid
   resources   = module.k8s_worker_config.config.resources
   revision    = module.k8s_worker_config.config.revision
   units       = module.k8s_worker_config.config.units
@@ -36,7 +36,7 @@ module "k8s_worker" {
 module "openstack" {
   count         = var.cloud_integration == "openstack" ? 1 : 0
   source        = "./openstack"
-  model         = var.model
+  model_uuid    = data.juju_model.target.uuid
   manifest_yaml = var.manifest_yaml
   k8s           = {
     app_name    = module.k8s.app_name
